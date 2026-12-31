@@ -1427,7 +1427,7 @@ const VO_RATE = .86, VO_GAP = .55;
 // what is said: ph.say, else the step's description
 function sayText(i){
   const ph=PH[i];
-  return (ph.say ?? ph.desc).replace(/(\d)\s*×\s*(\d)/g, '$1 by $2').replace(/\byds\b/g, 'yards').replace(/\byd\b/g, 'yard').replace(/\s*—\s*/g, ', ');
+  return (ph.say ?? ph.desc).replace(/(\d)\s*v\s*(?=\d)/gi, '$1 vee ').replace(/(\d)\s*×\s*(\d)/g, '$1 by $2').replace(/\byds\b/g, 'yards').replace(/\byd\b/g, 'yard').replace(/\s*—\s*/g, ', ');
 }
 function speak(i){
   if(!VO.on || !VO.ok) return;
